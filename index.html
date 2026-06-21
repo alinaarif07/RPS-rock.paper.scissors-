@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+button{
+    padding: 15px;
+    margin: 10px;
+    font-size: 16px;
+}
+#result{
+    font-size: 20px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+    </style>
+</head>
+<body>
+
+
+
+<h1>Rock Paper Scissors</h1>
+<button onclick="play('rock')">rock</button>
+<button onclick="play('paper')">paper</button>
+<button onclick="play('scissors')">scissors</button>
+<br>
+<p id="result">result</p>
+<script>
+let result=document.getElementById('result');
+
+result.textContent=`you: ${userchoice}|computer:${compchoice}=>${result}`;
+ function play(userchoice) {
+    
+let choices=['rock','paper','scissors'];
+let compchoice=choices[Math.floor(Math.random()*3)];
+if(userchoice===compchoice){
+    result.textContent="its a tie!";
+    result.style.color="yellow";
+}else if(
+    (userchoice==='rock'&&compchoice==='scissors')||
+    (userchoice==='paper'&&compchoice==='rock')||
+    (userchoice==='scissors'&&compchoice==='paper')
+){
+    result.textContent="you win!";
+    result.style.color="green";
+}else{
+    result.textContent="you lose";
+    result.style.color="red";
+}
+ }
+
+
+
+
+</script>
+
+
+
+</body>
+</html>
